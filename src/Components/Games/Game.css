@@ -1,0 +1,48 @@
+.question-wrapper {
+  height: calc((100vh - 6.25rem) * 0.4);
+  padding: 1rem;
+}
+
+.options-wrapper {
+  height: calc((100vh - 6.25rem) * 0.6);
+}
+
+.question {
+  color: black;
+  font-size: 4.5em;
+  margin: 0;
+  position: relative;
+  top: 50%;
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+
+.lottie {
+  z-index: 10;
+  position: absolute;
+  top: 6.25rem;
+  left: 0;
+  width: 100%;
+  height: 31.25rem;
+}
+
+@media (min-width: 30rem) {
+  .shape-game,
+  .name-game,
+  .sound-game {
+    width: 30rem;
+    margin: auto;
+  }
+
+  .lottie {
+    z-index: 10;
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    width: 30rem;
+    height: 30rem;
+  }
+}

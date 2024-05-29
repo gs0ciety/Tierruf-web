@@ -1,0 +1,24 @@
+{
+  "short_name": "Tierruf",
+  "name": "Tierruf",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.gs0ciety.tierruf",
+      "id": "com.gs0ciety.tierruf"
+    }
+  ],
+  "orientation": "portrait",
+  "start_url": ".",
+  "display": "minimal-ui",
+  "theme_color": "#7d3d1a",
+  "background_color": "#ffffff",
+  "description": "Learn while playing with the animal kingdom's sounds!"
+}

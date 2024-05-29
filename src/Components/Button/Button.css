@@ -1,0 +1,51 @@
+.btn-navbar {
+  height: 100%;
+  width: 25%;
+  border: 0;
+  background-size: 100% 100%;
+  background-color: transparent;
+  opacity: 0.75;
+  padding: 0.3rem;
+  cursor: pointer;
+}
+
+.isActive {
+  opacity: 1;
+}
+
+.btn-animal {
+  width: 25%;
+  border: 0;
+  background-size: 100% 100%;
+  background-color: transparent;
+  padding: 0.3rem;
+  cursor: pointer;
+}
+
+.btn-game {
+  width: 30%;
+  border: 0;
+  background-size: 100% 100%;
+  background-color: transparent;
+  padding: 0.3rem;
+  cursor: pointer;
+}
+
+.btn-question {
+  height: 100%;
+  border: none;
+  background-color: transparent;
+  padding: 0.8rem;
+  cursor: pointer;
+}
+
+.hidden {
+  opacity: 0.3;
+}
+
+/*mobile breakpoint 480px*/
+@media (min-width: 30rem) {
+  .btn-animal {
+    width: 6.25rem;
+  }
+}
