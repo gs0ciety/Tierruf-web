@@ -3,10 +3,12 @@ import { gameGeneratorReducer } from "../Reducers/gameGeneratorReducer";
 import { gameModeReducer } from "../Reducers/gameModeReducer";
 import { victoryStatusReducer } from "../Reducers/victoryStatusReducer";
 
-const reducer = combineReducers({
+const rootReducer = combineReducers({
   gameMode: gameModeReducer,
   gameGenerator: gameGeneratorReducer,
   victoryStatus: victoryStatusReducer,
 });
 
-export const store = createStore(reducer);
+export type IRootState = ReturnType<typeof rootReducer>;
+
+export const store = createStore(rootReducer);

@@ -11,7 +11,7 @@ export default function PadGame() {
             key={animal.id}
             imgUrl={animal.imgUrl}
             className="btn-animal"
-            action={() => new Audio(animal.soundUrl).play()}
+            onClick={() => new Audio(animal.soundUrl).play()}
           />
         );
       })}

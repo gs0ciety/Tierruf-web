@@ -1,5 +1,3 @@
-import animationData from "../Components/Lottie/animation_success.json";
-
 export const snackbarMsg = {
   correct: "Correct!",
   error: "Try again!",
@@ -35,14 +33,5 @@ export const result = {
       isCorrect: false,
       showLottie: false,
     },
-  },
-};
-
-export const VictoryDefaultOptions = {
-  loop: false,
-  autoplay: true,
-  animationData: animationData,
-  rendererSettings: {
-    preserveAspectRatio: "xMidYMid slice",
   },
 };

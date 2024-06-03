@@ -1,12 +1,12 @@
 import "./Button.css";
 
-export default function Button(prop) {
-  const imgUrl = prop.imgUrl;
+interface ButtonProps {
+  imgUrl: string;
+  className: string;
+  onClick?: () => void;
+}
 
-  const className = prop.className;
-
-  const onClick = prop.action;
-
+const Button: React.FC<ButtonProps> = ({ imgUrl, className, onClick }) => {
   return (
     <img
       className={className}
@@ -15,4 +15,6 @@ export default function Button(prop) {
       onClick={onClick}
     />
   );
-}
+};
+
+export default Button;

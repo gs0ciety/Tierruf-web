@@ -1,7 +1,8 @@
+import { AnyAction } from "redux";
 import Game from "../Interfaces/Game";
 
 let newGameState;
-export const gameGeneratorReducer = (state = {}, action) => {
+export const gameGeneratorReducer = (state = {}, action: AnyAction) => {
   switch (action.type) {
     case "@game_generator/new_game":
       console.log("ACTION TYPE: " + action.type);

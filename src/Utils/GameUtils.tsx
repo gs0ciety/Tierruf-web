@@ -9,6 +9,7 @@ import { vibrate } from "./Utils";
 import Animal from "../Interfaces/Animal";
 import GameOption from "../Interfaces/GameOption";
 import Game from "../Interfaces/Game";
+import { Dispatch } from "redux";
 
 /*
   Receives all animals data array (AnimalsData)
@@ -69,7 +70,7 @@ export function newGameData(): Game {
   return { question: question, options: options };
 }
 
-function wrongAnswer(animalId: number, dispatch) {
+function wrongAnswer(animalId: number, dispatch: Dispatch) {
   vibrate([100]);
 
   dispatch(changeVictoryStatus(result.incorrect.show));
@@ -82,7 +83,7 @@ function wrongAnswer(animalId: number, dispatch) {
 
 function correctAnswer(
   game: Game,
-  dispatch,
+  dispatch: Dispatch,
   playVictorySound: HTMLAudioElement
 ) {
   let newGame: Game;
@@ -108,7 +109,7 @@ function correctAnswer(
 export function checkAnswer(
   animalId: number,
   game: Game,
-  dispatch,
+  dispatch: Dispatch,
   playVictorySound: HTMLAudioElement
 ) {
   animalId === game.question.id

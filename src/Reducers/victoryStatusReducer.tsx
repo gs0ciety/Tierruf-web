@@ -1,6 +1,8 @@
+import { AnyAction } from "redux";
+
 export const victoryStatusReducer = (
   state = { showSnackbar: false, isCorrect: false, showLottie: false },
-  action
+  action: AnyAction
 ) => {
   switch (action.type) {
     case "@victory_status/change": {

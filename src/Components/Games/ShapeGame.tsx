@@ -3,8 +3,10 @@ import { checkAnswer } from "../../Utils/GameUtils";
 import Button from "../Button/Button";
 import Snackbar from "../Snackbar/Snackbar";
 import "./Game.css";
-import { VictoryDefaultOptions } from "../../Utils/ResultData";
 import GameOption from "../../Interfaces/GameOption";
+import { Player } from "@lottiefiles/react-lottie-player";
+import lottiePath from "../Lottie/animation_success.json";
+import { IRootState } from "../../Store/store";
 
 /*
     A game state is an object => {question, options} that is randomly generated
@@ -17,8 +19,8 @@ import GameOption from "../../Interfaces/GameOption";
   */
 
 export default function ShapeGame() {
-  const game = useSelector((state) => state.gameGenerator);
-  const victoryStatus = useSelector((state) => state.victoryStatus);
+  const game = useSelector((state: IRootState) => state.gameGenerator);
+  const victoryStatus = useSelector((state: IRootState) => state.victoryStatus);
 
   const victorySound = new Audio("/public/Sounds/drums_success.mp3");
 
@@ -36,26 +38,20 @@ export default function ShapeGame() {
               key={animal.id}
               imgUrl={animal.imgUrl}
               className={animal.isActiveOption ? "btn-game" : "btn-game hidden"}
-              action={
+              onClick={
                 animal.isActiveOption
                   ? () => checkAnswer(animal.id, game, dispatch, victorySound)
-                  : null
+                  : () => {}
               }
             />
           );
         })}
       </div>
-      {/* {victoryStatus.showLottie && (
+      {victoryStatus.showLottie && (
         <div className="lottie">
-          <Lottie
-            options={VictoryDefaultOptions}
-            isStopped={!victoryStatus.showLottie}
-            isClickToPauseDisabled={true}
-            height={400}
-            width={400}
-          />
+          <Player autoplay={true} loop={false} src={lottiePath} />
         </div>
-      )} */}
+      )}
       {victoryStatus.showSnackbar && <Snackbar />}
     </div>
   );
