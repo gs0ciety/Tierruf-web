@@ -1,4 +1,5 @@
 import { AnyAction } from "redux";
+import { IResultConfig } from "../Interfaces/IResultConfig";
 
 export const victoryStatusReducer = (
   state = { showSnackbar: false, isCorrect: false, showLottie: false },
@@ -17,7 +18,7 @@ export const victoryStatusReducer = (
   }
 };
 
-export const changeVictoryStatus = (status) => {
+export const changeVictoryStatus = (status: IResultConfig) => {
   return {
     type: "@victory_status/change",
     payload: status,
