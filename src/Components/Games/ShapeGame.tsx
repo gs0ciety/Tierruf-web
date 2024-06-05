@@ -36,7 +36,7 @@ export default function ShapeGame() {
           return (
             <Button
               key={animal.id}
-              imgUrl={import.meta.env.BASE_URL + animal.imgUrl}
+              imgUrl={animal.imgUrl}
               className={animal.isActiveOption ? "btn-game" : "btn-game hidden"}
               onClick={
                 animal.isActiveOption

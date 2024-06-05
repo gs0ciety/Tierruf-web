@@ -23,7 +23,7 @@ export default function SoundGame() {
   const victoryStatus = useSelector((state: IRootState) => state.victoryStatus);
 
   const victorySound = new Audio(
-    import.meta.env.BASE_URL + "/public/Sounds/drums_success.mp3"
+    import.meta.env.BASE_URL + "public/Sounds/drums_success.mp3"
   );
 
   const dispatch = useDispatch();
@@ -44,7 +44,7 @@ export default function SoundGame() {
           return (
             <Button
               key={animal.id}
-              imgUrl={import.meta.env.BASE_URL + animal.imgUrl}
+              imgUrl={animal.imgUrl}
               className={animal.isActiveOption ? "btn-game" : "btn-game hidden"}
               onClick={
                 animal.isActiveOption
