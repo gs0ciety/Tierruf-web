@@ -23,8 +23,6 @@ export default function NameGame() {
   const game = useSelector((state: IRootState) => state.gameGenerator);
   const victoryStatus = useSelector((state: IRootState) => state.victoryStatus);
 
-  const victorySound = new Audio("/public/Sounds/drums_success.mp3");
-
   const dispatch = useDispatch();
 
   return (
@@ -41,7 +39,7 @@ export default function NameGame() {
               className={animal.isActiveOption ? "btn-game" : "btn-game hidden"}
               onClick={
                 animal.isActiveOption
-                  ? () => checkAnswer(animal.id, game, dispatch, victorySound)
+                  ? () => checkAnswer(animal.id, game, dispatch)
                   : () => {}
               }
             />
