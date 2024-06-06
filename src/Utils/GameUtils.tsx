@@ -92,9 +92,7 @@ function correctAnswer(game: Game, dispatch: Dispatch) {
   vibrate([100, 75, 100]);
 
   dispatch(changeVictoryStatus(result.correct.show));
-  new Audio(
-    import.meta.env.BASE_URL + "public/Sounds/drums_success.mp3"
-  ).play();
+  new Audio(import.meta.env.BASE_URL + "/Sounds/drums_success.mp3").play();
   setTimeout(() => {
     dispatch(changeVictoryStatus(result.correct.hide));
   }, 2000);
