@@ -24,7 +24,7 @@ export default function Navbar() {
       {GameModesData.map((gameMode) => {
         return (
           <Button
-            imgUrl={gameMode.imgUrl}
+            imgUrl={import.meta.env.BASE_URL + gameMode.imgUrl}
             className={
               gameMode.name === activeGameMode.name
                 ? "btn-navbar isActive"

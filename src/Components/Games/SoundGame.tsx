@@ -22,8 +22,6 @@ export default function SoundGame() {
   const game = useSelector((state: IRootState) => state.gameGenerator);
   const victoryStatus = useSelector((state: IRootState) => state.victoryStatus);
 
-  const victorySound = new Audio("/public/Sounds/drums_success.mp3");
-
   const dispatch = useDispatch();
 
   return (
@@ -32,7 +30,9 @@ export default function SoundGame() {
         <Button
           imgUrl="/Images/Extra/play_circle_outline.svg"
           className="btn-question"
-          onClick={() => new Audio(game.question.soundUrl).play()}
+          onClick={() =>
+            new Audio(import.meta.env.BASE_URL + game.question.soundUrl).play()
+          }
         />
       </div>
       <div className="options-wrapper">
@@ -44,7 +44,7 @@ export default function SoundGame() {
               className={animal.isActiveOption ? "btn-game" : "btn-game hidden"}
               onClick={
                 animal.isActiveOption
-                  ? () => checkAnswer(animal.id, game, dispatch, victorySound)
+                  ? () => checkAnswer(animal.id, game, dispatch)
                   : () => {}
               }
             />

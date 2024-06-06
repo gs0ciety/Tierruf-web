@@ -81,11 +81,7 @@ function wrongAnswer(animalId: number, dispatch: Dispatch) {
   dispatch(wrongOptionSelected(animalId));
 }
 
-function correctAnswer(
-  game: Game,
-  dispatch: Dispatch,
-  playVictorySound: HTMLAudioElement
-) {
+function correctAnswer(game: Game, dispatch: Dispatch) {
   let newGame: Game;
 
   //generate a newgame avoiding generating with the same question as the one last used
@@ -96,7 +92,7 @@ function correctAnswer(
   vibrate([100, 75, 100]);
 
   dispatch(changeVictoryStatus(result.correct.show));
-  playVictorySound.play();
+  new Audio(import.meta.env.BASE_URL + "/Sounds/drums_success.mp3").play();
   setTimeout(() => {
     dispatch(changeVictoryStatus(result.correct.hide));
   }, 2000);
@@ -106,13 +102,8 @@ function correctAnswer(
   }, 2000);
 }
 
-export function checkAnswer(
-  animalId: number,
-  game: Game,
-  dispatch: Dispatch,
-  playVictorySound: HTMLAudioElement
-) {
+export function checkAnswer(animalId: number, game: Game, dispatch: Dispatch) {
   animalId === game.question.id
-    ? correctAnswer(game, dispatch, playVictorySound)
+    ? correctAnswer(game, dispatch)
     : wrongAnswer(animalId, dispatch);
 }
