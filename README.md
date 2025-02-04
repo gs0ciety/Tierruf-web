@@ -1,30 +1,47 @@
-# React + TypeScript + Vite
+# Tierruf - Educational Games Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Description
 
-Currently, two official plugins are available:
+**Tierruf** is an educational game application designed to help children learn through interactive games focused on animals, shapes, sounds, and more. Built with **React, TypeScript, and Vite**, it provides a fast and engaging learning experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔗 **Live Demo:** [Play Tierruf](https://www.gsociety.com.ar/tierruf-app/)
 
-## Expanding the ESLint configuration
+## Technologies Used
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- **React + TypeScript:** Ensures a scalable and maintainable codebase with static typing and reusable components.
+- **Vite:** Provides ultra-fast development and build times, optimizing the frontend workflow.
+- **Redux Toolkit:** Manages global state efficiently, keeping the game logic structured and predictable.
+- **Lottie-react:**  For implementing engaging and visually appealing animations.
+- **CSS:** Implements a clean and responsive UI for an engaging user experience.
 
-- Configure the top-level `parserOptions` property like this:
+## How to Run Locally
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
-```
+To run this project on your local machine, follow these steps:
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+1. Ensure **Node.js** and **npm** are installed. Download from [https://nodejs.org/](https://nodejs.org/).
+2. Clone this repository:
+    ```bash
+    git clone [repository-url]
+    cd tierruf-reactjs-vite
+    ```
+3. Install dependencies:
+    ```bash
+    npm install
+    ```
+4. Start the development server:
+    ```bash
+    npm run dev
+    ```
+5. Open `http://localhost:5173` in your browser to start playing.
+
+---
+
+## Why This Project Matters
+
+🚀 **What this project showcases:**
+- Expertise in **React & TypeScript** to build scalable, type-safe web applications.
+- Strong knowledge of **modern frontend tooling** (Vite, Redux Toolkit).
+- Ability to create **interactive and engaging user experiences** for children.
+- Clean, maintainable, and performant code following best practices.
+
+This project is an example of a well-structured and maintainable frontend application, demonstrating skills in building modern, interactive web applications focused on education and user engagement.
