@@ -21,7 +21,7 @@ To run this project on your local machine, follow these steps:
 1. Ensure **Node.js** and **npm** are installed. Download from [https://nodejs.org/](https://nodejs.org/).
 2. Clone this repository:
     ```bash
-    git clone [repository-url]
+    git clone https://github.com/gs0ciety/tierruf-reactjs-vite.git
     cd tierruf-reactjs-vite
     ```
 3. Install dependencies:
