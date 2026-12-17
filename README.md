@@ -1,47 +1,51 @@
-# Tierruf - Educational Games Frontend
+# Tierruf — Educational Animal Games Frontend
 
-## Project Description
+**Tierruf** is an interactive educational game web app designed to help children explore animals, sounds, silhouettes, and names, built with React, TypeScript, and Vite under **gs0ciety**.
 
-**Tierruf** is an educational game application designed to help children learn through interactive games focused on animals, shapes, sounds, and more. Built with **React, TypeScript, and Vite**, it provides a fast and engaging learning experience.
+🔗 **Live App:** [Play Tierruf](https://www.gsociety.com.ar/tierruf-app/)
 
-🔗 **Live Demo:** [Play Tierruf](https://www.gsociety.com.ar/tierruf-app/)
+## Game Modes
 
-## Technologies Used
+- **Pad** — Explore 28 animals and listen to their sounds.
+- **Shape** — Identify the animal from its silhouette.
+- **Sound** — Listen to an animal sound and pick the matching animal.
+- **Name** — Match the animal name to its illustration.
 
-- **React + TypeScript:** Ensures a scalable and maintainable codebase with static typing and reusable components.
-- **Vite:** Provides ultra-fast development and build times, optimizing the frontend workflow.
-- **Redux Toolkit:** Manages global state efficiently, keeping the game logic structured and predictable.
-- **Lottie-react:**  For implementing engaging and visually appealing animations.
-- **CSS:** Implements a clean and responsive UI for an engaging user experience.
+## Tech Stack
 
-## How to Run Locally
+- **React 18 + TypeScript**
+- **Vite** (dev server & production bundler)
+- **Redux** (`react-redux` for game mode, question state, and victory feedback)
+- **Lottie** (`@lottiefiles/react-lottie-player` for win animations)
+- **Plain CSS** (responsive layout)
 
-To run this project on your local machine, follow these steps:
+## Related Repositories
 
-1. Ensure **Node.js** and **npm** are installed. Download from [https://nodejs.org/](https://nodejs.org/).
-2. Clone this repository:
-    ```bash
-    git clone https://github.com/gs0ciety/tierruf-reactjs-vite.git
-    cd tierruf-reactjs-vite
-    ```
-3. Install dependencies:
-    ```bash
-    npm install
-    ```
-4. Start the development server:
-    ```bash
-    npm run dev
-    ```
-5. Open `http://localhost:5173` in your browser to start playing.
+- Android app: [`gs0ciety/tierruf-android`](https://github.com/gs0ciety/tierruf-android)
+- Legal / Terms: [`gs0ciety/tierruf-terms-and-conditions`](https://github.com/gs0ciety/tierruf-terms-and-conditions)
 
----
+## Running Locally
 
-## Why This Project Matters
+1. Ensure **Node.js** (v22+) and **npm** are installed.
+2. Clone and install dependencies:
+   ```bash
+   git clone https://github.com/gs0ciety/Tierruf-web.git
+   cd Tierruf-web
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-🚀 **What this project showcases:**
-- Expertise in **React & TypeScript** to build scalable, type-safe web applications.
-- Strong knowledge of **modern frontend tooling** (Vite, Redux Toolkit).
-- Ability to create **interactive and engaging user experiences** for children.
-- Clean, maintainable, and performant code following best practices.
+## Available Scripts
 
-This project is an example of a well-structured and maintainable frontend application, demonstrating skills in building modern, interactive web applications focused on education and user engagement.
+- `npm run dev` — Start Vite dev server.
+- `npm run lint` — Run ESLint (`--max-warnings 0`).
+- `npm run build` — Type-check (`tsc`) and build production bundle to `dist/`.
+- `npm run preview` — Preview the production build locally.
+
+## CI/CD
+
+- **CI** (`.github/workflows/ci.yml`): runs `npm ci`, `npm run lint`, and `npm run build` on pull requests and pushes to `main`.
+- **Deploy** (`.github/workflows/deploy.yml`): builds and deploys `dist/` to `https://www.gsociety.com.ar/tierruf-app/` on pushes to `main`.

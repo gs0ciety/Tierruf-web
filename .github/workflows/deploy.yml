@@ -1,0 +1,70 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & Deploy to VPS
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Configure SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Upload release & switch symlink
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          APP_DIR="/home/workspace/tierruf"
+          RELEASE_DIR="$APP_DIR/releases/$RELEASE_SHA"
+
+          ssh "$VPS_USER@$VPS_HOST" "mkdir -p '$RELEASE_DIR'"
+          rsync -az --delete dist/ "$VPS_USER@$VPS_HOST:$RELEASE_DIR/"
+
+          ssh "$VPS_USER@$VPS_HOST" bash -s <<EOF
+            set -euo pipefail
+            chmod -R a+rX "$RELEASE_DIR"
+            if [ -d "$APP_DIR/dist" ] && [ ! -L "$APP_DIR/dist" ]; then
+              mv "$APP_DIR/dist" "$APP_DIR/dist.bak.\$(date +%s)"
+            fi
+            ln -sfn "$RELEASE_DIR" "$APP_DIR/dist"
+            ls -1dt "$APP_DIR/releases"/* | tail -n +6 | xargs -r rm -rf
+          EOF
+
+      - name: Smoke check production
+        run: curl -fsS --retry 3 --retry-delay 2 https://www.gsociety.com.ar/tierruf-app/ >/dev/null
