@@ -2,7 +2,7 @@
 
 **Tierruf** is an interactive educational game web app designed to help children explore animals, sounds, silhouettes, and names, built with React, TypeScript, and Vite under **gs0ciety**.
 
-🔗 **Live App:** [Play Tierruf](https://www.gsociety.com.ar/tierruf-app/)
+🔗 **Live App:** [Play Tierruf](https://www.gsociety.com.ar/tierruf/)
 
 ## Game Modes
 
@@ -48,4 +48,4 @@
 ## CI/CD
 
 - **CI** (`.github/workflows/ci.yml`): runs `npm ci`, `npm run lint`, and `npm run build` on pull requests and pushes to `main`.
-- **Deploy** (`.github/workflows/deploy.yml`): builds and deploys `dist/` to `https://www.gsociety.com.ar/tierruf-app/` on pushes to `main`.
+- **Deploy** (`.github/workflows/deploy.yml`): builds and deploys `dist/` to `https://www.gsociety.com.ar/tierruf/` on pushes to `main`.
