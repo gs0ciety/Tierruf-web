@@ -7,6 +7,7 @@ import GameOption from "../../Interfaces/GameOption";
 import { Player } from "@lottiefiles/react-lottie-player";
 import lottiePath from "../Lottie/animation_success.json";
 import { IRootState } from "../../Store/store";
+import { assetUrl } from "../../Utils/Utils";
 
 /*
     A game state is an object => {question, options} that is randomly generated
@@ -31,7 +32,7 @@ export default function SoundGame() {
           imgUrl="/Images/Extra/play_circle_outline.svg"
           className="btn-question"
           onClick={() =>
-            new Audio(import.meta.env.BASE_URL + game.question.soundUrl).play()
+            new Audio(assetUrl(game.question.soundUrl)).play()
           }
         />
       </div>

@@ -5,7 +5,7 @@ import {
 import { changeVictoryStatus } from "../Reducers/victoryStatusReducer";
 import { AnimalsData } from "./AnimalsData";
 import { result } from "./ResultData";
-import { vibrate } from "./Utils";
+import { assetUrl, vibrate } from "./Utils";
 import Animal from "../Interfaces/Animal";
 import GameOption from "../Interfaces/GameOption";
 import Game from "../Interfaces/Game";
@@ -92,7 +92,7 @@ function correctAnswer(game: Game, dispatch: Dispatch) {
   vibrate([100, 75, 100]);
 
   dispatch(changeVictoryStatus(result.correct.show));
-  new Audio(import.meta.env.BASE_URL + "/Sounds/drums_success.mp3").play();
+  new Audio(assetUrl("/Sounds/drums_success.mp3")).play();
   setTimeout(() => {
     dispatch(changeVictoryStatus(result.correct.hide));
   }, 2000);
