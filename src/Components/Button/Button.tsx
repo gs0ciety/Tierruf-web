@@ -1,4 +1,5 @@
 import "./Button.css";
+import { assetUrl } from "../../Utils/Utils";
 
 interface ButtonProps {
   imgUrl: string;
@@ -11,7 +12,7 @@ const Button: React.FC<ButtonProps> = ({ imgUrl, className, onClick }) => {
     <img
       className={className}
       alt="game selector btn"
-      src={import.meta.env.BASE_URL + imgUrl}
+      src={assetUrl(imgUrl)}
       onClick={onClick}
     />
   );

@@ -1,4 +1,5 @@
 import { AnimalsData } from "../../Utils/AnimalsData";
+import { assetUrl } from "../../Utils/Utils";
 import Button from "../Button/Button";
 import "./PadGame.css";
 
@@ -12,7 +13,7 @@ export default function PadGame() {
             imgUrl={animal.imgUrl}
             className="btn-animal"
             onClick={() =>
-              new Audio(import.meta.env.BASE_URL + animal.soundUrl).play()
+              new Audio(assetUrl(animal.soundUrl)).play()
             }
           />
         );
